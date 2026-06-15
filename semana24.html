@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizarra Semana 24 — C&M Prospección</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;background:#F4F6F9;color:#1a1a1a;padding:20px;}
+
+.header{background:#1F3864;border-radius:10px;padding:16px 22px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.header-title{font-size:16px;font-weight:700;color:#fff;}
+.header-sub{font-size:11px;color:#C9A84C;margin-top:3px;}
+.header-badge{background:#C9A84C;color:#1F3864;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;}
+
+/* KPI bar */
+.kpi-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;}
+.kpi-card{background:#fff;border-radius:10px;padding:12px 10px;text-align:center;border:1px solid #e0e0e0;}
+.kpi-label{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.kpi-total{font-size:26px;font-weight:700;color:#1F3864;}
+.kpi-sub{font-size:10px;color:#999;margin-top:3px;}
+
+/* Tabla comerciales */
+.table-wrap{background:#fff;border-radius:10px;border:1px solid #e0e0e0;overflow:hidden;margin-bottom:14px;}
+.table-title{background:#1F3864;color:#fff;font-size:12px;font-weight:700;padding:10px 16px;letter-spacing:.04em;}
+table{width:100%;border-collapse:collapse;}
+th{background:#EEF2FF;font-size:11px;font-weight:600;color:#1F3864;padding:8px 12px;text-align:center;border-bottom:1px solid #e0e0e0;}
+th:first-child{text-align:left;}
+td{font-size:12px;padding:8px 12px;text-align:center;border-bottom:1px solid #f0f0f0;}
+td:first-child{text-align:left;font-weight:600;color:#1F3864;}
+tr:last-child td{border-bottom:none;}
+tr:nth-child(even) td{background:#FAFAFA;}
+
+.bar-wrap{display:flex;align-items:center;gap:6px;justify-content:center;}
+.bar{height:8px;border-radius:4px;min-width:2px;}
+.bar-label{font-size:11px;font-weight:600;min-width:20px;}
+
+.chip{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600;}
+.chip-green{background:#E8F5E9;color:#1B5E20;}
+.chip-gold{background:#FFF3CD;color:#633806;}
+.chip-gray{background:#F5F5F5;color:#666;}
+.chip-red{background:#FFEBEE;color:#B71C1C;}
+.chip-blue{background:#E3F2FD;color:#0D47A1;}
+
+/* Levin alert */
+.levin-alert{background:#FFF3E0;border-left:4px solid #FF9800;border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#E65100;line-height:1.6;}
+.levin-alert strong{display:block;margin-bottom:4px;font-size:13px;}
+
+/* Positivo / mejorar */
+.feedback-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+@media(max-width:700px){.feedback-grid{grid-template-columns:1fr;}.kpi-bar{grid-template-columns:repeat(3,1fr);}}
+.feedback-card{background:#fff;border-radius:10px;border:1px solid #e0e0e0;overflow:hidden;}
+.feedback-head{padding:9px 14px;font-size:12px;font-weight:700;color:#fff;}
+.feedback-body{padding:10px 14px;}
+.feedback-section{margin-bottom:8px;}
+.feedback-section-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.feedback-text{font-size:11px;color:#444;line-height:1.5;}
+
+/* 15 probables */
+.probables-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;}
+@media(max-width:800px){.probables-grid{grid-template-columns:repeat(2,1fr);}}
+.probable-card{background:#fff;border-radius:10px;border:1px solid #e0e0e0;overflow:hidden;}
+.probable-head{padding:8px 12px;font-size:11px;font-weight:700;color:#fff;background:#1F3864;}
+.probable-list{padding:8px 12px;}
+.probable-item{font-size:11px;color:#333;padding:3px 0;border-bottom:1px solid #f5f5f5;display:flex;align-items:center;gap:6px;}
+.probable-item:last-child{border-bottom:none;}
+.p-num{font-size:10px;color:#999;min-width:14px;}
+
+/* Bottom rule */
+.rule-box{background:#EEF2FF;border-radius:10px;padding:14px 18px;border-left:4px solid #1F3864;}
+.rule-title{font-size:12px;font-weight:700;color:#1F3864;margin-bottom:6px;}
+.rule-text{font-size:11px;color:#444;line-height:1.7;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="header-title">Pizarra de Prospección — Semana 24</div>
+    <div class="header-sub">C&M Ship & Logistics · Primera semana del nuevo proceso · Junio 2026</div>
+  </div>
+  <div class="header-badge">SEMANA 1 DEL PROCESO</div>
+</div>
+
+<!-- KPI BAR -->
+<div class="kpi-bar">
+  <div class="kpi-card">
+    <div class="kpi-label">Contactos efectivos</div>
+    <div class="kpi-total" style="color:#1F3864;">67</div>
+    <div class="kpi-sub">total del equipo</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Reemplazos</div>
+    <div class="kpi-total" style="color:#5C6BC0;">25</div>
+    <div class="kpi-sub">prospectos renovados</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Cotizaciones</div>
+    <div class="kpi-total" style="color:#C9A84C;">23</div>
+    <div class="kpi-sub">oportunidades generadas</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Reuniones</div>
+    <div class="kpi-total" style="color:#EF6C00;">1</div>
+    <div class="kpi-sub">⚠️ punto a mejorar</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Cierres</div>
+    <div class="kpi-total" style="color:#2E7D32;">4</div>
+    <div class="kpi-sub">de 5 comerciales activos</div>
+  </div>
+</div>
+
+<!-- ALERTA LEVIN -->
+<div class="levin-alert">
+  <strong>⚠️ Tomás Levin — Sin actividad en la semana 24</strong>
+  Comunicó que no va a buscar nuevos clientes por falta de confianza en la capacidad operativa de C&M para responder las cargas. Solo mantendrá activos los clientes que hoy están cargando. Su cartera será reasignada a otros comerciales. <strong>Conversación pendiente con liderazgo esta semana.</strong>
+</div>
+
+<!-- TABLA MÉTRICAS -->
+<div class="table-wrap">
+  <div class="table-title">MÉTRICAS POR COMERCIAL — SEMANA 24</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Comercial</th>
+        <th>Contactos efectivos</th>
+        <th>Reemplazos</th>
+        <th>Cotizaciones</th>
+        <th>Reuniones</th>
+        <th>Cierres</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Luca Lettieri</td>
+        <td>
+          <div class="bar-wrap">
+            <div class="bar" style="width:80px;background:#1F3864;"></div>
+            <span class="bar-label">40</span>
+          </div>
+        </td>
+        <td>7</td>
+        <td>6</td>
+        <td>0</td>
+        <td><span class="chip chip-green">✓ 1 cierre</span></td>
+        <td><span class="chip chip-green">Destacado</span></td>
+      </tr>
+      <tr>
+        <td>Nazareno Puglisi</td>
+        <td>
+          <div class="bar-wrap">
+            <div class="bar" style="width:16px;background:#1F3864;"></div>
+            <span class="bar-label">8</span>
+          </div>
+        </td>
+        <td>1</td>
+        <td>10</td>
+        <td>1</td>
+        <td><span class="chip chip-green">✓ 1 cierre</span></td>
+        <td><span class="chip chip-gold">Fuerte en cotizaciones</span></td>
+      </tr>
+      <tr>
+        <td>Adriano Fioriti</td>
+        <td>
+          <div class="bar-wrap">
+            <div class="bar" style="width:22px;background:#1F3864;"></div>
+            <span class="bar-label">11</span>
+          </div>
+        </td>
+        <td>10</td>
+        <td>5</td>
+        <td>0</td>
+        <td><span class="chip chip-green">✓ 1 cierre</span></td>
+        <td><span class="chip chip-gold">Buen volumen</span></td>
+      </tr>
+      <tr>
+        <td>Rocío Gaitan</td>
+        <td>
+          <div class="bar-wrap">
+            <div class="bar" style="width:2px;background:#1F3864;"></div>
+            <span class="bar-label">1</span>
+          </div>
+        </td>
+        <td>2</td>
+        <td>1</td>
+        <td>0</td>
+        <td><span class="chip chip-green">✓ 1 cierre</span></td>
+        <td><span class="chip chip-blue">90% clientes nuevos</span></td>
+      </tr>
+      <tr>
+        <td>Tomás Colanese</td>
+        <td>
+          <div class="bar-wrap">
+            <div class="bar" style="width:14px;background:#1F3864;"></div>
+            <span class="bar-label">7</span>
+          </div>
+        </td>
+        <td>5</td>
+        <td>1</td>
+        <td>0</td>
+        <td><span class="chip chip-gray">— sin cierre</span></td>
+        <td><span class="chip chip-gold">Perseverante</span></td>
+      </tr>
+      <tr>
+        <td>Tomás Levin</td>
+        <td><span class="bar-label">0</span></td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td><span class="chip chip-red">Sin actividad</span></td>
+        <td><span class="chip chip-red">⚠️ Pendiente</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- POSITIVO / A MEJORAR -->
+<div class="feedback-grid">
+  <div class="feedback-card">
+    <div class="feedback-head" style="background:#2E5728;">Tomás Colanese</div>
+    <div class="feedback-body">
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#2E7D32;">✅ Positivo</div>
+        <div class="feedback-text">Perseverante para conseguir los contactos adecuados. Llega a quien verdaderamente corresponde. Carga impecable en CRM.</div>
+      </div>
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#C62828;">🔺 A mejorar</div>
+        <div class="feedback-text">Falta de convicción y confianza para generar la oportunidad de cotización o cierre.</div>
+      </div>
+    </div>
+  </div>
+  <div class="feedback-card">
+    <div class="feedback-head" style="background:#1565C0;">Adriano Fioriti</div>
+    <div class="feedback-body">
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#2E7D32;">✅ Positivo</div>
+        <div class="feedback-text">Gran cantidad de prospectos con oportunidad. Compromiso alto cuando habla con los clientes. Carga impecable en CRM.</div>
+      </div>
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#C62828;">🔺 A mejorar</div>
+        <div class="feedback-text">Identificar mejor los prospectos reemplazables. No perder tiempo con quienes no darán oportunidad en el corto plazo.</div>
+      </div>
+    </div>
+  </div>
+  <div class="feedback-card">
+    <div class="feedback-head" style="background:#4A148C;">Nazareno Puglisi</div>
+    <div class="feedback-body">
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#2E7D32;">✅ Positivo</div>
+        <div class="feedback-text">Muy fuerte en el contacto directo y conseguir cotizaciones (10). Actitud excelente para encarar el proceso.</div>
+      </div>
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#C62828;">🔺 A mejorar</div>
+        <div class="feedback-text">Se siente muy alejado de cumplir el objetivo. Trabajar la mentalidad — los números ya están mostrando resultados.</div>
+      </div>
+    </div>
+  </div>
+  <div class="feedback-card">
+    <div class="feedback-head" style="background:#BF360C;">Rocío Gaitan</div>
+    <div class="feedback-body">
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#2E7D32;">✅ Positivo</div>
+        <div class="feedback-text">Carga activa en HubSpot. El 90% de su prospección son clientes nuevos — salió completamente de su zona de confort.</div>
+      </div>
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#C62828;">🔺 A mejorar</div>
+        <div class="feedback-text">Romper el hielo con el contacto en frío por teléfono. Profundizar más la investigación previa al contacto.</div>
+      </div>
+    </div>
+  </div>
+  <div class="feedback-card">
+    <div class="feedback-head" style="background:#006064;">Luca Lettieri</div>
+    <div class="feedback-body">
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#2E7D32;">✅ Positivo</div>
+        <div class="feedback-text">Muy eficiente y bien predispuesto a prospectar. Lidera el equipo con 40 contactos efectivos en la semana.</div>
+      </div>
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#C62828;">🔺 A mejorar</div>
+        <div class="feedback-text">El uso del CRM. Todo lo que genera en prospección tiene que quedar registrado — sin excepción.</div>
+      </div>
+    </div>
+  </div>
+  <div class="feedback-card" style="border:2px solid #FF9800;">
+    <div class="feedback-head" style="background:#E65100;">Tomás Levin ⚠️</div>
+    <div class="feedback-body">
+      <div class="feedback-section">
+        <div class="feedback-section-label" style="color:#E65100;">⚠️ Situación especial</div>
+        <div class="feedback-text">Comunicó que no buscará nuevos clientes. Su cartera será reasignada. Conversación de definición de rol pendiente con liderazgo esta semana.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 15 PROBABLES -->
+<div class="table-wrap" style="margin-bottom:14px;">
+  <div class="table-title">15 PROBABLES — CLIENTES CON MAYOR CHANCE DE ACTIVAR</div>
+  <div class="probables-grid" style="padding:12px;gap:10px;">
+
+    <div class="probable-card">
+      <div class="probable-head">Tomás Colanese</div>
+      <div class="probable-list">
+        <div class="probable-item"><span class="p-num">1</span> Toledo</div>
+        <div class="probable-item"><span class="p-num">2</span> Pell Food</div>
+        <div class="probable-item"><span class="p-num">3</span> Snack Crops</div>
+        <div class="probable-item"><span class="p-num">4</span> AVD Tea</div>
+        <div class="probable-item"><span class="p-num">5</span> Casa Fuentes</div>
+        <div class="probable-item"><span class="p-num">6</span> Bio Nogoya</div>
+        <div class="probable-item"><span class="p-num">7</span> Balio SRL</div>
+        <div class="probable-item"><span class="p-num">8</span> Canosider SRL</div>
+        <div class="probable-item"><span class="p-num">9</span> Inpack Alimenticia</div>
+        <div class="probable-item"><span class="p-num">10</span> Frigorífico Riosma SA</div>
+        <div class="probable-item"><span class="p-num">11</span> Pachamama Products</div>
+        <div class="probable-item"><span class="p-num">12</span> Alea y Cía SA</div>
+        <div class="probable-item"><span class="p-num">13</span> Reductores Argentinos</div>
+        <div class="probable-item"><span class="p-num">14</span> Track Mar SACI</div>
+        <div class="probable-item"><span class="p-num">15</span> Pipore / Yerba Mate</div>
+      </div>
+    </div>
+
+    <div class="probable-card">
+      <div class="probable-head">Adriano Fioriti</div>
+      <div class="probable-list">
+        <div class="probable-item"><span class="p-num">1</span> Eurotec</div>
+        <div class="probable-item"><span class="p-num">2</span> XL Neumáticos</div>
+        <div class="probable-item"><span class="p-num">3</span> Madera Export (M. Elías)</div>
+        <div class="probable-item"><span class="p-num">4</span> Swiss Agro Export</div>
+        <div class="probable-item"><span class="p-num">5</span> Santilli Neumáticos</div>
+        <div class="probable-item"><span class="p-num">6</span> Herso Ferromel</div>
+        <div class="probable-item"><span class="p-num">7</span> Baldivia Imp. (Ayotic)</div>
+        <div class="probable-item"><span class="p-num">8</span> Prosud</div>
+        <div class="probable-item"><span class="p-num">9</span> Alambres Rumbo</div>
+        <div class="probable-item"><span class="p-num">10</span> Dise Plásticos</div>
+        <div class="probable-item"><span class="p-num">11</span> Pehuajó Prome</div>
+        <div class="probable-item"><span class="p-num">12</span> Personal</div>
+        <div class="probable-item"><span class="p-num">13</span> Refinería del Centro</div>
+        <div class="probable-item"><span class="p-num">14</span> Austro</div>
+        <div class="probable-item"><span class="p-num">15</span> Mondelez</div>
+      </div>
+    </div>
+
+    <div class="probable-card">
+      <div class="probable-head">Luca Lettieri</div>
+      <div class="probable-list">
+        <div class="probable-item"><span class="p-num">1</span> Arcor</div>
+        <div class="probable-item"><span class="p-num">2</span> San Antonio Export</div>
+        <div class="probable-item"><span class="p-num">3</span> Green Globe / Agrolit</div>
+        <div class="probable-item"><span class="p-num">4</span> Granix</div>
+        <div class="probable-item"><span class="p-num">5</span> Mastellone</div>
+        <div class="probable-item"><span class="p-num">6</span> Argenfood</div>
+        <div class="probable-item"><span class="p-num">7</span> Hunter Douglas</div>
+        <div class="probable-item"><span class="p-num">8</span> Interpack</div>
+        <div class="probable-item"><span class="p-num">9</span> Embotelladora del Atlántico</div>
+        <div class="probable-item"><span class="p-num">10</span> Centro Tec. Agropecuario</div>
+        <div class="probable-item"><span class="p-num">11</span> Cotagro</div>
+        <div class="probable-item"><span class="p-num">12</span> Phalaris Serrano</div>
+        <div class="probable-item"><span class="p-num">13</span> Julio García e Hijos</div>
+        <div class="probable-item"><span class="p-num">14</span> Alimentaria</div>
+        <div class="probable-item"><span class="p-num">15</span> Fenix</div>
+      </div>
+    </div>
+
+    <div class="probable-card">
+      <div class="probable-head">Rocío Gaitan</div>
+      <div class="probable-list">
+        <div class="probable-item"><span class="p-num">1</span> COTO</div>
+        <div class="probable-item"><span class="p-num">2</span> MABRUS</div>
+        <div class="probable-item"><span class="p-num">3</span> Sudamerican Trail</div>
+        <div class="probable-item"><span class="p-num">4</span> Envases Food</div>
+        <div class="probable-item"><span class="p-num">5</span> Nutkut</div>
+        <div class="probable-item"><span class="p-num">6</span> Packall</div>
+        <div class="probable-item"><span class="p-num">7</span> SAMAL</div>
+        <div class="probable-item"><span class="p-num">8</span> Alliance Tabaco</div>
+        <div class="probable-item"><span class="p-num">9</span> Southern Group</div>
+        <div class="probable-item"><span class="p-num">10</span> Argenbaires</div>
+        <div class="probable-item"><span class="p-num">11</span> Aduana R</div>
+        <div class="probable-item"><span class="p-num">12</span> La Maquila</div>
+        <div class="probable-item"><span class="p-num">13</span> BAT</div>
+        <div class="probable-item"><span class="p-num">14</span> MAPEI</div>
+        <div class="probable-item"><span class="p-num">15</span> Rapanui</div>
+      </div>
+    </div>
+
+    <div class="probable-card">
+      <div class="probable-head">Nazareno Puglisi</div>
+      <div class="probable-list">
+        <div class="probable-item"><span class="p-num">1</span> MTG</div>
+        <div class="probable-item"><span class="p-num">2</span> Hospital Italiano</div>
+        <div class="probable-item"><span class="p-num">3</span> Chapur</div>
+        <div class="probable-item"><span class="p-num">4</span> THL</div>
+        <div class="probable-item"><span class="p-num">5</span> IMS ⚠️ 15 días sin cotizar</div>
+        <div class="probable-item"><span class="p-num">6</span> COMARSA</div>
+        <div class="probable-item"><span class="p-num">7</span> Radiovictoria</div>
+        <div class="probable-item"><span class="p-num">8</span> Alpramis</div>
+        <div class="probable-item"><span class="p-num">9</span> Akapol</div>
+        <div class="probable-item"><span class="p-num">10</span> ROCIG</div>
+        <div class="probable-item"><span class="p-num">11</span> Kernium</div>
+        <div class="probable-item"><span class="p-num">12</span> Sintaryc</div>
+        <div class="probable-item"><span class="p-num">13</span> —</div>
+        <div class="probable-item"><span class="p-num">14</span> —</div>
+        <div class="probable-item"><span class="p-num">15</span> —</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- REGLA -->
+<div class="rule-box">
+  <div class="rule-title">📌 Lo que esta semana nos dice — y lo que viene</div>
+  <div class="rule-text">
+    <strong>Lo que funcionó:</strong> el proceso arrancó. Los chicos se acomodaron y mostraron actitud. 4 cierres en la primera semana es una señal muy positiva de que el proceso funciona.<br><br>
+    <strong>El único punto crítico:</strong> las reuniones. 1 sola en toda la semana. Esta semana cada comercial tiene que tener al menos 1 reunión presencial o virtual — sin excepción. Prospectar sin reunirse es sembrar sin regar.<br><br>
+    <strong>Los resultados de esta semana son el piso.</strong> La semana que viene el techo tiene que ser más alto.
+  </div>
+</div>
+
+</body>
+</html>
